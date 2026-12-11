@@ -224,7 +224,7 @@ a{color:inherit}
 .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--y);font:900 15px/1 var(--d);font-stretch:80%}
 .links{display:none;gap:28px;font-weight:500;font-size:15px}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--ink)}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
-@media(min-width:900px){.links{display:flex}}
+@media(min-width:1080px){.links{display:flex}}.links a{white-space:nowrap}
 #prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 /* herói */
 .hero{padding:38px 0 70px}
@@ -393,6 +393,26 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
 @media(prefers-reduced-motion:reduce){.seal .rot,.chip i{animation:none}.mk::before{transition:none}}
 .buy{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px;text-decoration:none}.buy:hover{background:var(--y);color:#111}
 .strip a{color:inherit;text-decoration:underline}
+/* advogados */
+.adv{background:#121211;color:#fff;overflow:hidden;position:relative}
+.adv::before{content:"";position:absolute;right:-20vw;top:-20vw;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(255,210,31,.22),transparent 65%);pointer-events:none}
+.adv .lead{color:#b8b5ac}
+.advg{display:grid;gap:56px;align-items:center;margin-top:10px}
+.phones{display:flex;justify-content:center;gap:14px;perspective:1200px}
+.phone{width:min(31%,190px);border-radius:26px;padding:7px;background:#2a2a27;box-shadow:0 40px 60px -30px #000,inset 0 0 0 1px #3a3a36}
+.phone img{border-radius:20px;width:100%}
+.phone:nth-child(1){transform:rotate(-6deg) translateY(24px)}.phone:nth-child(3){transform:rotate(6deg) translateY(24px)}.phone:nth-child(2){z-index:2}
+.pk{display:grid;gap:14px;margin-top:34px}
+.pkc{background:#1c1c1a;border:1px solid #2e2e2a;border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.pkc b{grid-row:span 2;font:850 54px/.85 var(--d);font-stretch:72%;color:var(--y);min-width:1.4em;text-align:center}
+.pkc strong{font-size:17px}.pkc span{color:#a9a69c;font-size:14px;line-height:1.4}
+.pkc.hot{border-color:var(--y)}
+.flow{display:grid;gap:10px;margin:30px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;gap:12px;color:#d9d6cc}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#111;font:800 14px/1 var(--b)}
+.adv .ctas{margin-top:34px}
+.adv .rule{font-size:13px;color:#8d8a82;margin-top:18px;max-width:40em}
+@media(min-width:960px){.advg{grid-template-columns:1.05fr .95fr}}
 </style>
 </head>
 <body>
@@ -400,7 +420,7 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
 <div class="strip">Veio do vídeo do acidente? <a href="https://pay.cakto.com.br/344mdoc_1419932?utm_source=site&amp;utm_content=faixa-acidente"><b>O guia do acidente sai por R$ 19,90</b></a> · acesso na hora · 7 dias de garantia</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#topo"><b>PS</b>Paulo Soares</a>
-  <nav class="links" aria-label="Seções"><a href="#dor">Para quem é</a><a href="#oferta">Oferta</a><a href="#dentro">Por dentro</a><a href="#outros">Outros guias</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav class="links" aria-label="Seções"><a href="#dor">Para quem é</a><a href="#oferta">Oferta</a><a href="#dentro">Por dentro</a><a href="#outros">Outros guias</a><a href="#advogados">Advogados</a><a href="#duvidas">Dúvidas</a></nav>
   <a class="btn btn-k" href="#oferta">Quero o combo</a>
 </div></header>
 
@@ -524,7 +544,7 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
       <div class="nm" data-a><b class="cnt" data-to="247">247 mil</b><span>visualizações no vídeo da rescisão atrasada</span></div>
       <div class="nm" data-a><b class="cnt" data-to="15">15 mil</b><span>seguidores no Instagram em uma semana</span></div>
     </div>
-    <p class="src">Números públicos do Instagram @paulo_soareess em 06/12/2026.</p>
+    <p class="src">Números públicos do Instagram @paulo_soareess em 11/12/2026.</p>
   </div>
 </section>
 
@@ -562,6 +582,38 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
       <article class="mi"><div class="book"><img src="img/capa-epi.webp" width="560" height="793" alt="Capa: EPI: seus direitos e deveres" loading="lazy"></div><div><h3>EPI: seus direitos e deveres</h3><p>Grátis, sem desconto e com CA válido. Quando dá para recusar.</p><div class="row"><span class="pr">R$ 19,90</span><a class="buy" href="https://pay.cakto.com.br/absn5g4_1421160?utm_source=site&amp;utm_content=epi">Comprar</a></div></div></article>
       <article class="mi"><div class="book"><img src="img/capa-insal.webp" width="560" height="793" alt="Capa: Insalubridade e Periculosidade" loading="lazy"></div><div><h3>Insalubridade e Periculosidade</h3><p>Quem recebe, quanto dá em 2026 e como pedir o laudo.</p><div class="row"><span class="pr">R$ 19,90</span><a class="buy" href="https://pay.cakto.com.br/36hcwgi_1421139?utm_source=site&amp;utm_content=insal">Comprar</a></div></div></article>
       <article class="mi"><div class="book"><img src="img/capa-ppp.webp" width="560" height="793" alt="Capa: PPP sem erro" loading="lazy"></div><div><h3>PPP sem erro</h3><p>O papel da aposentadoria especial: pedir, conferir e corrigir.</p><div class="row"><span class="pr">R$ 19,90</span><a class="buy" href="https://pay.cakto.com.br/v4b6sjd_1421152?utm_source=site&amp;utm_content=ppp">Comprar</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band adv" id="advogados">
+  <div class="wrap">
+    <div class="eye" style="color:var(--y)" data-a>Para escritórios de advocacia</div>
+    <h2 class="d h2" data-a>Seu escritório explicando direito <span style="color:var(--y)">em vídeo 3D.</span></h2>
+    <div class="advg">
+      <div>
+        <p class="lead" data-a>O mesmo formato dos vídeos que passaram de 1,5 milhão de visualizações, feito para o perfil do seu escritório. Conteúdo informativo, sem promessa de resultado, pensado para as regras de publicidade da OAB (Provimento 205/2021).</p>
+        <ol class="flow" data-a>
+          <li>Você escolhe os temas da sua área.</li>
+          <li>Eu escrevo o roteiro e você aprova cada palavra.</li>
+          <li>Entrego o vídeo pronto, com legenda, capa e texto para postar.</li>
+        </ol>
+        <div class="pk">
+          <div class="pkc" data-a><b>4</b><strong>Essencial</strong><span>4 vídeos 3D por mês, um por semana.</span></div>
+          <div class="pkc hot" data-a><b>8</b><strong>Crescimento</strong><span>8 vídeos 3D por mês, dois por semana.</span></div>
+          <div class="pkc" data-a><b>✂</b><strong>Edição</strong><span>Você grava falando, eu corto, legendo e deixo no ritmo das redes.</span></div>
+        </div>
+        <div class="ctas" data-a>
+          <a class="btn btn-y mag" href="https://ig.me/m/paulo_soareess">Pedir orçamento no Direct <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn btn-o" href="https://www.instagram.com/paulo_soareess/reels/">Ver os vídeos</a>
+        </div>
+        <p class="rule">A narração pode ser com a sua voz ou com voz profissional. O escritório é responsável pelo conteúdo publicado no próprio perfil.</p>
+      </div>
+      <div class="phones" data-a aria-hidden="true">
+        <div class="phone"><img src="img/v3d-2.webp" width="420" height="746" alt="" loading="lazy"></div>
+        <div class="phone"><img src="img/v3d-1.webp" width="420" height="746" alt="" loading="lazy"></div>
+        <div class="phone"><img src="img/v3d-3.webp" width="420" height="746" alt="" loading="lazy"></div>
+      </div>
     </div>
   </div>
 </section>
