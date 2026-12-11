@@ -425,6 +425,11 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
 .cout.bad .big{color:var(--y)}
 .cout p{margin:0}.cout .btn{align-self:flex-start;margin-top:8px}
 @media(min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* ferramentas */
+.tools .tabs{margin-top:30px}
+.tpane{display:none}.tpane.on{display:grid}
+.calc select{font:600 18px var(--b);padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;width:100%}
+.calc small{font-weight:400;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -432,7 +437,7 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
 <div class="strip">Veio do vídeo do acidente? <a href="https://pay.cakto.com.br/344mdoc_1419932?utm_source=site&amp;utm_content=faixa-acidente"><b>O guia do acidente sai por R$ 19,90</b></a> · acesso na hora · 7 dias de garantia</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#topo"><b>PS</b>Paulo Soares</a>
-  <nav class="links" aria-label="Seções"><a href="#dor">Para quem é</a><a href="#oferta">Oferta</a><a href="#dentro">Por dentro</a><a href="#outros">Outros guias</a><a href="#advogados">Advogados</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav class="links" aria-label="Seções"><a href="#dor">Para quem é</a><a href="#oferta">Oferta</a><a href="#dentro">Por dentro</a><a href="#outros">Outros guias</a><a href="#ferramentas">Ferramentas</a><a href="#advogados">Advogados</a><a href="#duvidas">Dúvidas</a></nav>
   <a class="btn btn-k" href="#oferta">Quero o combo</a>
 </div></header>
 
@@ -647,6 +652,40 @@ footer p{margin:6px 0;max-width:62em}footer b{color:#fff}
   </div>
 </section>
 
+<section class="band tools" id="ferramentas">
+  <div class="wrap">
+    <div class="eye" data-a>Ferramentas grátis</div>
+    <h2 class="d h2" data-a>Faça a conta <span class="mk">em 10 segundos.</span></h2>
+    <p class="lead" data-a>Escolha o assunto, preencha e veja o resultado na hora. Depois, o guia mostra o passo a passo.</p>
+    <div class="tabs" role="tablist" id="ttabs"><button class="tab" role="tab" aria-selected="true" data-p="ti">Insalubridade</button><button class="tab" role="tab" aria-selected="false" data-p="te">Estabilidade do acidente</button><button class="tab" role="tab" aria-selected="false" data-p="tp">Aposentadoria especial</button><button class="tab" role="tab" aria-selected="false" data-p="to">OAB 1ª fase</button></div>
+
+    <div class="calc tpane on" id="ti"><div class="cin">
+      <label>Seu salário (R$)<input id="i_s" type="number" inputmode="decimal" placeholder="Ex.: 2500"></label>
+      <label>O que você tem<select id="i_g"><option value="10">Insalubridade grau mínimo (10%)</option><option value="20" selected>Insalubridade grau médio (20%)</option><option value="40">Insalubridade grau máximo (40%)</option><option value="p">Periculosidade (30% do salário)</option></select></label>
+      <small>Insalubridade sobre o salário mínimo de 2026 (R$ 1.621,00, Decreto 12.797/2025), salvo norma coletiva com outra base. Periculosidade sobre o salário-base (CLT, art. 193).</small>
+    </div><div class="cout" id="i_o" aria-live="polite"><p class="big">?</p><p>Escolha o grau para ver o adicional.</p></div></div>
+
+    <div class="calc tpane" id="te"><div class="cin">
+      <label>Dia em que o INSS te liberou (fim do auxílio por acidente)<input id="e_d" type="date"></label>
+      <small>Quem volta de auxílio-doença acidentário tem 12 meses de estabilidade (Lei 8.213/91, art. 118).</small>
+    </div><div class="cout" id="e_o" aria-live="polite"><p class="big">?</p><p>Coloque a data para ver até quando você está protegido.</p></div></div>
+
+    <div class="calc tpane" id="tp"><div class="cin">
+      <label>Tipo de atividade especial<select id="p_t"><option value="25" selected>Ruído, químicos e a maioria dos casos (25 anos)</option><option value="20">Amianto ou mineração afastada da frente (20 anos)</option><option value="15">Mineração subterrânea na frente (15 anos)</option></select></label>
+      <label>Anos que você já trabalhou exposto<input id="p_a" type="number" inputmode="decimal" placeholder="Ex.: 12"></label>
+      <small>Depois da Reforma de 2019 também existe idade mínima. O PPP é o documento que prova o tempo.</small>
+    </div><div class="cout" id="p_o" aria-live="polite"><p class="big">?</p><p>Preencha os anos para ver quanto falta.</p></div></div>
+
+    <div class="calc tpane" id="to"><div class="cin">
+      <label>Quantas questões você acertou no último simulado (de 80)<input id="o_a" type="number" inputmode="numeric" min="0" max="80" placeholder="Ex.: 34"></label>
+      <label>Semanas até a prova<input id="o_w" type="number" inputmode="numeric" min="1" placeholder="Ex.: 8"></label>
+      <small>Para passar na 1ª fase são 40 acertos (50%).</small>
+    </div><div class="cout" id="o_o" aria-live="polite"><p class="big">?</p><p>Coloque seus acertos para ver o seu plano.</p></div></div>
+
+    <p class="note">Contas simplificadas e informativas. Não é consulta jurídica.</p>
+  </div>
+</section>
+
 <section class="band" id="duvidas">
   <div class="wrap"><div class="eye" data-a>Dúvidas</div><h2 class="d h2" data-a>Perguntas frequentes</h2><div class="faq" id="faq">
     <div>
@@ -758,5 +797,22 @@ const sal=parseFloat(s.value);
 if(d>10){o.className='cout bad';o.innerHTML='<p class="big">'+(sal?'+ '+f(sal):'+1 salário')+'</p><p>Foram <b>'+d+' dias</b>. Passou do prazo de 10 dias: a multa do art. 477 pode ser devida.</p><a class="btn btn-y" href="https://pay.cakto.com.br/ywzyx3p_1419938?utm_source=site&amp;utm_content=calculadora">Ver o Checklist da Rescisão</a>'}
 else{o.className='cout ok';o.innerHTML='<p class="big">No prazo</p><p>Foram <b>'+d+' dias</b>. Mesmo assim, vale conferir cada linha do termo.</p><a class="btn btn-k" href="https://pay.cakto.com.br/ywzyx3p_1419938?utm_source=site&amp;utm_content=calculadora">Conferir com o checklist</a>'}}
 [s,a,b].forEach(e=>e.addEventListener('input',go))})()</script>
+<script>(()=>{const g=i=>document.getElementById(i),f=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const B=(cls,big,txt,href,lab)=>`<p class="big">${big}</p><p>${txt}</p>`+(href?`<a class="btn ${cls=='bad'?'btn-y':'btn-k'}" href="https://pay.cakto.com.br/${href}?utm_source=site&utm_content=ferramenta">${lab}</a>`:'');
+const put=(id,cls,...a)=>{const o=g(id);o.className='cout '+cls;o.innerHTML=B(cls,...a)};
+document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#ttabs .tab').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tpane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+const ins=()=>{const s=parseFloat(g('i_s').value)||0,v=g('i_g').value;let r,t;if(v==='p'){if(!s)return put('i_o','','?','Para periculosidade, coloque o salário.');r=s*.3;t='Periculosidade: 30% do salário-base, todo mês.'}else{r=1621*v/100;t='Insalubridade grau '+(v==10?'mínimo':v==20?'médio':'máximo')+' sobre o salário mínimo.'}
+put('i_o','bad','+ '+f(r)+'<small style="font-size:.35em">/mês</small>',t+' Em um ano, com 13º e férias, dá cerca de '+f(r*13.33)+'.','36hcwgi_1421139','Ver o guia de Insalubridade')};
+['i_s','i_g'].forEach(i=>g(i).addEventListener('input',ins));ins();
+g('e_d').addEventListener('input',()=>{const d=new Date(g('e_d').value);if(isNaN(d))return;const e=new Date(d);e.setFullYear(e.getFullYear()+1);const left=Math.ceil((e-new Date())/864e5);
+left>0?put('e_o','bad',e.toLocaleDateString('pt-BR'),'Até essa data a empresa não pode te demitir sem justa causa. Faltam <b>'+left+' dias</b>.','344mdoc_1419932','Ver o guia do acidente'):put('e_o','','Já passou','A estabilidade terminou em '+e.toLocaleDateString('pt-BR')+'. Se foi demitido dentro do prazo, o guia mostra o que fazer.','344mdoc_1419932','Ver o guia do acidente')});
+const ap=()=>{const a=parseFloat(g('p_a').value),t=+g('p_t').value;if(isNaN(a))return;const r=t-a;
+r>0?put('p_o','bad','Faltam '+r.toLocaleString('pt-BR')+' anos','de '+t+' anos de atividade especial. Cada ano só conta se estiver certo no PPP.','v4b6sjd_1421152','Conferir meu PPP com o guia'):put('p_o','ok','Tempo completo','Você já tem os '+t+' anos. Agora o PPP precisa provar cada período.','v4b6sjd_1421152','Conferir meu PPP com o guia')};
+['p_a','p_t'].forEach(i=>g(i).addEventListener('input',ap));
+const oab=()=>{const a=parseInt(g('o_a').value),w=parseInt(g('o_w').value)||0;if(isNaN(a))return;const r=40-a;
+if(r<=0)return put('o_o','ok','Na linha','Você já faz '+a+' acertos. Mantenha o ritmo com provas anteriores até o dia.','33x6sjo_1420350','Ver o método da 1ª fase');
+put('o_o','bad','Faltam '+r+' acertos',w?'São cerca de <b>'+Math.ceil(r/w)+(Math.ceil(r/w)>1?' acertos':' acerto')+' a mais por semana</b> em '+w+' semanas. O segredo é começar pelas matérias que mais caem.':'Coloque as semanas até a prova para ver o ritmo.','33x6sjo_1420350','Ver o método 38 → 53')};
+['o_a','o_w'].forEach(i=>g(i).addEventListener('input',oab));
+})()</script>
 </body>
 </html>
