@@ -37,7 +37,7 @@
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="../img/paulo-recorte.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/paulo-recorte.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* IDEIA: "o dossiê do trabalhador". O site é um documento conferido ao vivo: marca-texto dourado, caneta vermelha que circula o erro, carimbo de CONFERIDO.
@@ -83,7 +83,8 @@ a{color:inherit}
 .logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold2);font:italic 600 19px/1 var(--serif);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--gold)}
 .logo span{font:600 18px/1.05 var(--serif);letter-spacing:-.01em}.logo small{display:block;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
 .links{display:none;gap:26px;font-weight:500;font-size:15px}.links a{text-decoration:none;color:var(--mut);white-space:nowrap}.links a:hover{color:var(--ink)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none}
+.logo small{white-space:nowrap}
 @media(min-width:1100px){.links{display:flex}}
 #prog{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--y));transform-origin:0 50%;transform:scaleX(0);z-index:60}
 /* herói */
@@ -94,68 +95,84 @@ a{color:inherit}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(31,138,91,0)}}
 .hero h1{font-size:clamp(54px,10.5vw,124px);margin-top:24px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.cred{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;line-height:1.25}
-.cred b{font:700 20px/1 var(--serif);color:var(--ink)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;max-width:540px}
+.cred{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:12.5px;line-height:1.3}
+.cred b{font:600 24px/1 var(--serif);color:var(--ink);white-space:nowrap}
 .cred span{color:var(--mut)}
-/* dossiê */
-.dossie{position:relative;height:clamp(520px,128vw,660px);perspective:1600px}
-.portrait{position:absolute;right:0;top:0;width:54%;aspect-ratio:.8;border-radius:999px 999px 26px 26px;background:radial-gradient(120% 90% at 50% 100%,#2b4066 0,#13223a 55%,#0b1628 100%);overflow:hidden;box-shadow:0 40px 70px -40px rgba(11,22,40,.8)}
-.portrait::before{content:"";position:absolute;inset:10px;border-radius:999px 999px 18px 18px;border:1px solid rgba(201,154,60,.55);z-index:2;pointer-events:none}
-.portrait img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+/* foto */
+.stage{position:relative;width:100%;max-width:440px;margin:0 auto}
+.portrait{position:relative;width:100%;aspect-ratio:.8;border-radius:999px 999px 28px 28px;background:radial-gradient(120% 90% at 50% 100%,#2b4066 0,#13223a 55%,#0b1628 100%);overflow:hidden;box-shadow:0 50px 80px -40px rgba(11,22,40,.75)}
+.portrait::before{content:"";position:absolute;inset:12px;border-radius:999px 999px 20px 20px;border:1px solid rgba(201,154,60,.55);z-index:2;pointer-events:none}
+.portrait img{position:absolute;left:50%;bottom:0;height:95%;width:auto;max-width:none;transform:translateX(-50%)}
 .portrait .ring{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(232,195,106,.35) 80%,transparent 90%);animation:spin 9s linear infinite}
-.doc{position:absolute;left:0;bottom:0;width:min(78%,430px);background:#fffefb;border-radius:6px;padding:26px 24px 22px;box-shadow:0 1px 0 var(--line),0 50px 80px -40px rgba(11,22,40,.6),0 0 0 1px rgba(0,0,0,.04);transform:rotate(-3deg);transform-origin:30% 100%;font:500 12.5px/1.25 var(--mono);color:#2a2f3a;z-index:3}
+.plaque{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.plaque b{display:block;font:600 19px/1.1 var(--serif)}.plaque span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.3}
+.plaque i{flex:none;font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--ok);background:#e3f2ea;padding:7px 10px;border-radius:999px;font-style:normal}
+.medal{position:absolute;left:-14px;top:-6px;width:118px;aspect-ratio:1;z-index:3;filter:drop-shadow(0 16px 24px rgba(11,22,40,.35))}
+.medal .rot{animation:spin 20s linear infinite;transform-origin:60px 60px}
+@media(max-width:700px){.stage{max-width:330px}.medal{width:92px;left:-8px}}
+@media(max-width:440px){.logo small{display:none}}
+@media(min-width:1000px){.stage{max-width:400px}}
+@media(min-width:1000px){.hero{min-height:calc(100svh - 110px);display:flex;align-items:center}.hero .wrap{grid-template-columns:1.1fr .9fr}}
+/* documento conferido */
+.doc{position:relative;width:100%;max-width:460px;background:#fffefb;border-radius:6px;padding:28px 26px 22px;box-shadow:0 1px 0 var(--line),0 50px 80px -40px rgba(11,22,40,.55),0 0 0 1px rgba(0,0,0,.04);transform:rotate(-1.5deg);font:500 13px/1.25 var(--mono);color:#2a2f3a}
 .doc::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,var(--gold) 18px 36px);border-radius:6px 6px 0 0}
-.doc h4{margin:0 0 4px;font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.doc .sub{font-size:10.5px;color:#8a8f9b;margin-bottom:14px}
-.row{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed #e3ddcf}
-.row .v{white-space:nowrap;font-weight:700}
-.row .mark{position:absolute;inset:3px -4px;background:rgba(245,200,75,.55);border-radius:3px;transform-origin:0 50%;transform:scaleX(0);z-index:-1}
-.row.ok .v::after{content:" ✓";color:var(--ok)}
-.circle{position:absolute;pointer-events:none;overflow:visible}
-.circle path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400}
-.fix{overflow:hidden;font:italic 600 14px/1.2 var(--serif);color:var(--red);padding-left:2px}
-.fix span{display:block;padding:6px 0 2px}
-.sign{margin-top:18px;height:74px;border-top:1px solid #cfc8b8;position:relative;font-size:10px;color:#8a8f9b;padding-top:6px}
-.stamp{position:absolute;right:22px;bottom:18px;padding:8px 14px;border:3px solid var(--red);border-radius:8px;color:var(--red);font:800 20px/1 var(--mono);letter-spacing:.12em;transform:rotate(-14deg) scale(2.4);opacity:0;mix-blend-mode:multiply}
+.doc h4{margin:0 0 4px;font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.doc .sub{font-size:11px;color:#8a8f9b;margin-bottom:14px}
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px dashed #e3ddcf;isolation:isolate}
+.row .v{position:relative;white-space:nowrap;font-weight:700}
+.row .mark{position:absolute;inset:3px -4px;background:rgba(245,200,75,.55);border-radius:3px;transform-origin:0 50%;transform:scaleX(0);z-index:-1;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.row.ok .v::after{content:" ✓";color:var(--ok);opacity:0;transition:opacity .3s}
+.doc.k1 .row.ok .v::after{opacity:1;transition-delay:calc(var(--i)*.18s)}
+.doc.k1 .row.ok .mark{animation:sweep 1s calc(var(--i)*.18s) both}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.doc.k2 #rErr .mark,.doc.k3 #rDate .mark{transform:scaleX(1)}
+.circle{position:absolute;left:-14px;top:-9px;width:calc(100% + 28px);height:calc(100% + 18px);pointer-events:none;overflow:visible}
+.circle path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.3,1) .2s}
+.doc.k2 #rErr .circle path,.doc.k3 #rDate .circle path{stroke-dashoffset:0}
+.fix{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease .5s;font:italic 600 14.5px/1.25 var(--serif);color:var(--red)}
+.fix>span{overflow:hidden;padding-left:2px}.fix>span>span{display:block;padding:7px 0 3px}
+.doc.k2 #n1,.doc.k3 #n2{grid-template-rows:1fr}
+.doc .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:700 13.5px/1 var(--mono);color:var(--ink)}
+.sign{margin-top:18px;height:76px;border-top:1px solid #cfc8b8;position:relative;font-size:10.5px;color:#8a8f9b;padding-top:6px}
+.stamp{position:absolute;right:20px;bottom:14px;padding:8px 14px;border:3px solid var(--red);border-radius:8px;color:var(--red);font:800 20px/1 var(--mono);letter-spacing:.12em;transform:rotate(-14deg) scale(2.4);opacity:0;mix-blend-mode:multiply;transition:opacity .2s,transform .35s cubic-bezier(.55,0,.75,0)}
 .stamp small{display:block;font-size:9px;letter-spacing:.2em;margin-top:4px;text-align:center}
-.doc .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:700 13px/1 var(--mono);color:var(--ink)}
-.float{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 14px;font:600 13px/1.2 var(--sans);box-shadow:0 18px 36px -18px rgba(11,22,40,.45),0 0 0 1px rgba(0,0,0,.05);white-space:nowrap}
-.float svg{width:18px;height:18px;flex:none}
-.f1{left:0;top:7%}.f2{left:0;top:19%}
-@media(max-width:700px){.float{display:none}.doc{left:3%;width:90%;padding:22px 16px 16px;font-size:11.5px;transform:rotate(-1.5deg)}.dossie{height:auto;min-height:0;padding-top:58%}.portrait{width:60%}.doc{position:relative;margin-top:-22%}}
-@media(min-width:1000px){.hero{min-height:calc(100svh - 110px);display:flex;align-items:center}.hero .wrap{grid-template-columns:1.08fr .92fr}.dossie{height:640px}}
+.doc.k4 .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.doc.k4{animation:thud .25s .32s}
+@keyframes thud{40%{transform:rotate(-1.5deg) translateY(3px)}}
+.conf{display:grid;gap:48px;align-items:start}
+.cs{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;padding:26px 0;border-top:1px solid var(--line);transition:opacity .4s}
+.cs .k{grid-row:span 2;font:italic 500 44px/1 var(--serif);color:var(--gold)}
+.cs h3{margin:4px 0 0;font:600 clamp(24px,2.6vw,30px)/1.1 var(--serif);letter-spacing:-.01em}
+.cs p{margin:6px 0 0;color:var(--mut)}
+.conf .ctas{margin-top:30px}
+@media(max-width:999px){.conf-doc{display:flex;justify-content:center}}
+@media(min-width:1000px){.conf{grid-template-columns:1fr 1fr;gap:80px}.conf-doc{position:sticky;top:120px;display:flex;justify-content:center}.cs{min-height:34vh;align-content:center;opacity:.3}.cs.on{opacity:1}}
 /* faixa */
 .tick{background:var(--ink);color:#e6e8ee;overflow:hidden;padding:22px 0;white-space:nowrap;display:flex;border-top:1px solid #22355a;border-bottom:1px solid #22355a}
 .tick .tr{display:flex;flex:none;gap:48px;padding-right:48px;font:500 24px/1 var(--serif);letter-spacing:-.01em;align-items:center}
 .tick em{font-style:italic;color:var(--gold2)}
 .tick i{font-style:normal;color:var(--gold);font-size:16px}
-/* prova / números */
+/* vídeos */
 .dk{background:var(--ink);color:#fff}
 .dk .lead{color:#aeb6c6}.dk .eye{color:#8f9ab0}
-.big{display:grid;gap:48px;align-items:end}
-.mega{font:600 clamp(96px,22vw,300px)/.8 var(--serif);letter-spacing:-.05em;font-variation-settings:"opsz" 144;color:#fff;white-space:nowrap}
-.mega small{font-size:.32em;letter-spacing:-.02em;color:var(--gold2);font-style:italic;margin-left:.08em}
-.nums{display:grid;gap:14px;margin-top:56px}
-.nm{background:var(--ink2);border:1px solid #22355a;border-radius:22px;padding:26px 28px}
-.nm b{display:block;font:600 clamp(48px,7vw,78px)/.9 var(--serif);letter-spacing:-.03em;color:var(--gold2);white-space:nowrap}
-.nm span{display:block;margin-top:12px;color:#b9c1d0;font-size:15px}
-@media(min-width:860px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.big{grid-template-columns:auto 1fr}}
-.src{font:500 12px/1.5 var(--mono);color:#7d879b;margin-top:20px}
-/* parcerias */
-.collab{display:grid;gap:18px;margin-top:56px}
-.cb{position:relative;display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;background:var(--ink2);border:1px solid #22355a;border-radius:24px;padding:16px;text-decoration:none;color:#fff;transition:border-color .3s,transform .3s}
-.cb:hover{border-color:var(--gold);transform:translateY(-4px)}
-.cb .ph{border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#000}
-.cb .ph img{width:100%;height:100%;object-fit:cover}
-.cb .v{font:600 clamp(40px,5vw,56px)/.9 var(--serif);letter-spacing:-.03em;color:var(--gold2)}
-.cb .v small{font-size:.45em;color:#b9c1d0;font-style:italic;margin-left:4px}
-.cb h3{margin:10px 0 4px;font:600 15px/1.3 var(--sans)}
-.cb p{margin:0;color:#9aa4b8;font-size:14px;line-height:1.4}
-.cb .who{display:inline-flex;gap:6px;align-items:center;font:600 12px/1 var(--mono);color:var(--gold2);margin-top:12px}
-@media(min-width:900px){.collab{grid-template-columns:repeat(3,minmax(0,1fr))}.cb{grid-template-columns:1fr;padding:14px 14px 24px}.cb .ph{aspect-ratio:4/5}.cb>div:last-child{padding:4px 10px 0}}
-.quote{margin:64px 0 0;padding:34px clamp(24px,4vw,48px);border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(201,154,60,.12),transparent)}
-.quote p{margin:0;font:italic 500 clamp(22px,3vw,34px)/1.25 var(--serif);color:#f1ece0;max-width:30em}
+.vgrid{display:grid;gap:56px;align-items:center}
+.mega{margin-top:30px;font:600 clamp(74px,19vw,220px)/.8 var(--serif);letter-spacing:-.05em;font-variation-settings:"opsz" 144;color:#fff;white-space:nowrap}
+.mega small{font-size:.3em;letter-spacing:-.02em;color:var(--gold2);font-style:italic;margin-left:.1em}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;max-width:520px}
+.nm{background:var(--ink2);border:1px solid #22355a;border-radius:20px;padding:20px 22px}
+.nm b{display:block;font:600 clamp(36px,4vw,48px)/.9 var(--serif);letter-spacing:-.03em;color:var(--gold2);white-space:nowrap}
+.nm span{display:block;margin-top:10px;color:#b9c1d0;font-size:14px}
+.src{font:500 12px/1.5 var(--mono);color:#7d879b;margin-top:18px}
+.phones2{display:flex;justify-content:center;gap:clamp(14px,3vw,28px);padding-bottom:40px}
+.ph2{margin:0;width:min(46%,250px)}
+.ph2:nth-child(2){transform:translateY(40px)}
+.scr{border-radius:32px;padding:8px;background:#1c2e4b;box-shadow:0 50px 70px -30px #000,inset 0 0 0 1px #2b4066}
+.scr video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:25px;background:#0b1628}
+.ph2 figcaption{text-align:center;margin-top:18px}
+.ph2 b{display:block;font:600 clamp(34px,4vw,46px)/1 var(--serif);letter-spacing:-.03em;color:var(--gold2)}
+.ph2 span{display:block;font-size:14px;color:#b9c1d0;margin-top:6px}
+@media(min-width:960px){.vgrid{grid-template-columns:1.1fr .9fr}}
 /* situações */
 .stack{display:grid;gap:26px;margin-top:56px}
 .pain{position:sticky;top:96px;display:grid;gap:22px;background:var(--card);border-radius:26px;padding:clamp(26px,4vw,48px);box-shadow:0 0 0 1px var(--line),0 30px 60px -44px rgba(11,22,40,.5);transform-origin:50% 0;will-change:transform}
@@ -273,6 +290,7 @@ a{color:inherit}
 .mi p{margin:6px 0 10px;font-size:14px;color:var(--mut);line-height:1.4}
 .mi .rw{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mi .pr{font:600 26px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.mi>div:last-child{display:flex;flex-direction:column;height:100%}.mi .rw{margin-top:auto}
 .buy{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}.buy:hover{background:var(--gold);color:var(--ink)}
 /* escritórios */
 .adv{background:#081120;color:#fff;overflow:hidden}
@@ -293,6 +311,24 @@ a{color:inherit}
 .flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 14px/1 var(--sans)}
 .adv .rule{font-size:13px;color:#7d879b;margin-top:18px;max-width:40em}
 @media(min-width:960px){.advg{grid-template-columns:1.05fr .95fr}}
+.sites{margin-top:clamp(90px,11vw,150px);padding-top:clamp(60px,8vw,100px);border-top:1px solid #22355a}
+.sites-head{display:grid;gap:10px;align-items:end}
+.sites-head .s{font-size:clamp(38px,5.4vw,68px)}
+.sgrid{display:grid;gap:26px;margin-top:50px;align-items:end}
+.sc{margin:0}
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -34px #000,0 0 0 1px #2b4066}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#e9e6de}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#c9c3b5}
+.browser .bar span{margin-left:8px;font:600 11px/1 var(--mono);color:#6b6f7b;letter-spacing:.06em;text-transform:uppercase}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.mphone{width:min(100%,230px);margin:0 auto;border-radius:30px;padding:7px;background:#1c2e4b;box-shadow:0 40px 60px -30px #000,inset 0 0 0 1px #2b4066}
+.mphone img{width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:23px}
+.sc figcaption{margin-top:18px}.sc-ph figcaption{text-align:center}
+.sc b{display:block;font:600 22px/1.15 var(--serif)}.sc span{display:block;color:#a9b1c2;font-size:14px;margin-top:4px}
+.sfeat{list-style:none;padding:0;margin:44px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.sfeat li{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #2b4066;color:#dfe3ec;font-size:14px;font-weight:600}
+.sfeat li::before{content:"✓ ";color:var(--gold2)}
+@media(min-width:900px){.sites-head{grid-template-columns:1fr 1fr;gap:60px}.sgrid{grid-template-columns:1fr 1fr .5fr}}
 /* dúvidas */
 .faq{display:grid;gap:0 60px;margin-top:40px}
 details{border-top:1px solid var(--line)}
@@ -319,7 +355,7 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
 .dock b{display:block;font-size:14px}.dock span{font-size:12px;color:#aeb6c6}
 .dock .btn{min-height:48px;padding:0 20px;font-size:15px;flex:none}
 @media(min-width:960px){.dock{left:auto;right:28px;bottom:28px;width:400px}}
-@media(prefers-reduced-motion:reduce){.seal .rot,.chip i,.portrait .ring{animation:none}.hl{transition:none}}
+@media(prefers-reduced-motion:reduce){.seal .rot,.chip i,.portrait .ring,.medal .rot{animation:none}.hl{transition:none}}
 </style>
 </head>
 <body>
@@ -327,7 +363,7 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
 <div class="strip">Veio do vídeo do acidente? <a href="https://pay.cakto.com.br/344mdoc_1419932?utm_source=site&amp;utm_content=faixa-acidente">O guia do acidente sai por R$ 19,90</a> · acesso na hora · 7 dias de garantia</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#topo"><b>PS</b><span>Paulo Soares<small>Direito do trabalho · SST</small></span></a>
-  <nav class="links" aria-label="Seções"><a href="#parcerias">Parcerias</a><a href="#oferta">Guias</a><a href="#dentro">Por dentro</a><a href="#trajetoria">Quem é</a><a href="#ferramentas">Ferramentas</a><a href="#escritorios">Escritórios</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav class="links" aria-label="Seções"><a href="#videos">Vídeos</a><a href="#conferir">Na prática</a><a href="#oferta">Guias</a><a href="#trajetoria">Quem é</a><a href="#ferramentas">Calculadoras</a><a href="#escritorios">Serviços</a></nav>
   <a class="btn btn-k" href="#oferta">Ver os guias</a>
 </div></header>
 
@@ -348,57 +384,64 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
         <div class="cred"><b>7 dias</b><span>de garantia<br>pela Cakto</span></div>
       </div>
     </div>
-    <div class="dossie" id="dossie" aria-hidden="true">
-      <div class="portrait" id="portrait"><div class="ring"></div><img src="../img/paulo-recorte.webp" width="701" height="1000" alt="" fetchpriority="high"></div>
-      <div class="doc" id="doc">
+    <div class="stage" id="stage">
+      <svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="mp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#c99a3c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#0b1628" stroke-width=".8"/><g class="rot"><text font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.6" fill="#0b1628"><textPath href="#mp" textLength="286" lengthAdjust="spacing">VISUALIZAÇÕES • INSTAGRAM • TIKTOK • YOUTUBE • </textPath></text></g><circle cx="60" cy="60" r="33" fill="#0b1628"/><text x="60" y="64" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="20" fill="#e8c36a">5,6 mi</text></svg>
+      <div class="portrait" id="portrait"><div class="ring"></div><img src="../img/paulo-recorte.webp" width="701" height="1000" alt="Paulo Soares" fetchpriority="high"></div>
+      <div class="plaque" id="plaque"><div><b>Paulo Soares</b><span>Direito do trabalho explicado em vídeo 3D</span></div><i>19,1 mil seguidores</i></div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-label="Números"><div class="tr"><span><em>1,7 milhão</em> no vídeo do acidente</span><i>✦</i><span><em>1,1 milhão</em> no vídeo do aviso prévio</span><i>✦</i><span><em>19,1 mil</em> seguidores</span><i>✦</i><span>Vídeos em <em>3D</em> feitos do zero</span><i>✦</i><span>Acesso <em>na hora</em></span><i>✦</i><span><em>7 dias</em> de garantia</span><i>✦</i></div><div class="tr" aria-hidden="true"><span><em>1,7 milhão</em> no vídeo do acidente</span><i>✦</i><span><em>1,1 milhão</em> no vídeo do aviso prévio</span><i>✦</i><span><em>19,1 mil</em> seguidores</span><i>✦</i><span>Vídeos em <em>3D</em> feitos do zero</span><i>✦</i><span>Acesso <em>na hora</em></span><i>✦</i><span><em>7 dias</em> de garantia</span><i>✦</i></div></div>
+
+<section class="band dk" id="videos">
+  <div class="wrap vgrid">
+    <div>
+      <div class="eye" data-a>Quem já viu</div>
+      <h2 class="s h2" data-a>Vídeos que o Brasil <em>inteiro assistiu.</em></h2>
+      <div class="mega" data-a><span class="cnt" data-to="5.6">5,6</span><small>milhões</small></div>
+      <p class="lead" data-a>de visualizações nos vídeos criados aqui. Cada vídeo virou um guia, porque nos comentários a pergunta era sempre a mesma: <em style="color:#fff">“e agora, o que eu faço?”</em></p>
+      <div class="nums">
+        <div class="nm" data-a><b class="cnt" data-to="19.1" data-fmt="mil">19,1 mil</b><span>seguidores no Instagram</span></div>
+        <div class="nm" data-a><b>3 redes</b><span>Instagram, TikTok e YouTube</span></div>
+      </div>
+      <div class="ctas" data-a><a class="btn btn-y mag" href="https://www.instagram.com/paulo_soareess/reels/" target="_blank" rel="noopener">Assistir no Instagram <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+      <p class="src">Números públicos de 12/12/2026. Cada vídeo soma as publicações no nosso perfil e as feitas em parceria.</p>
+    </div>
+    <div class="phones2" data-a>
+      <figure class="ph2"><div class="scr"><video src="../vid/acidente.mp4" poster="../vid/acidente.webp" muted loop playsinline autoplay preload="metadata" aria-label="Trecho do vídeo sobre acidente no trajeto"></video></div><figcaption><b>3,3 mi</b><span>Acidente no trajeto</span></figcaption></figure>
+      <figure class="ph2"><div class="scr"><video src="../vid/aviso.mp4" poster="../vid/aviso.webp" muted loop playsinline autoplay preload="metadata" aria-label="Trecho do vídeo sobre aviso prévio"></video></div><figcaption><b>2 mi</b><span>Aviso prévio</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="conferir">
+  <div class="wrap conf">
+    <div>
+      <div class="eye" data-a>Na prática</div>
+      <h2 class="s h2" data-a>Assim se confere <em>um acerto.</em></h2>
+      <div class="cs" data-k="1"><span class="k">01</span><h3>Linha por linha</h3><p>Saldo, aviso, 13º e FGTS: cada valor conferido com a regra da CLT.</p></div>
+      <div class="cs" data-k="2"><span class="k">02</span><h3>O que faltou aparece</h3><p>Férias vencidas e o terço não foram pagos? O checklist mostra na hora.</p></div>
+      <div class="cs" data-k="3"><span class="k">03</span><h3>O prazo também conta</h3><p>Pagou depois de 10 dias, a empresa deve um salário de multa (art. 477, § 8º).</p></div>
+      <div class="cs" data-k="4"><span class="k">04</span><h3>Só então você assina</h3><p>Com tudo conferido, você assina sabendo o que é seu.</p></div>
+      <div class="ctas"><a class="btn btn-k mag" href="#oferta">Quero conferir o meu <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+    </div>
+    <div class="conf-doc" aria-hidden="true">
+      <div class="doc k1 k2 k3 k4" id="doc">
         <h4>Termo de rescisão</h4>
         <div class="sub">Conferência linha por linha · exemplo</div>
-        <div class="row ok"><span>Saldo de salário</span><span class="v">R$ 1.250,00</span><i class="mark"></i></div>
-        <div class="row ok"><span>Aviso prévio indenizado</span><span class="v">R$ 2.750,00</span><i class="mark"></i></div>
-        <div class="row" id="rErr"><span>Férias vencidas + 1/3</span><span class="v">R$ 0,00</span><i class="mark"></i></div><div class="fix" id="n1"><span>Faltou! Férias vencidas + 1/3 não foram pagas.</span></div>
-        <div class="row ok"><span>13º proporcional</span><span class="v">R$ 1.145,83</span><i class="mark"></i></div>
-        <div class="row ok"><span>Multa de 40% do FGTS</span><span class="v">R$ 3.520,00</span><i class="mark"></i></div>
-        <div class="row" id="rDate"><span>Pago em</span><span class="v">23 dias depois</span><i class="mark"></i></div><div class="fix" id="n2"><span>Passou de 10 dias: +1 salário de multa (art. 477, § 8º).</span></div>
+        <div class="row ok" style="--i:0"><span>Saldo de salário</span><span class="v">R$ 1.250,00</span><i class="mark"></i></div>
+        <div class="row ok" style="--i:1"><span>Aviso prévio indenizado</span><span class="v">R$ 2.750,00</span><i class="mark"></i></div>
+        <div class="row" id="rErr"><span>Férias vencidas + 1/3</span><span class="v">R$ 0,00<svg class="circle" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M10 28 C 20 4, 180 2, 192 22 C 200 40, 60 50, 14 38 C 4 34, 8 18, 30 12"/></svg></span><i class="mark"></i></div>
+        <div class="fix" id="n1"><span><span>Faltou! Férias vencidas + 1/3 não foram pagas.</span></span></div>
+        <div class="row ok" style="--i:2"><span>13º proporcional</span><span class="v">R$ 1.145,83</span><i class="mark"></i></div>
+        <div class="row ok" style="--i:3"><span>Multa de 40% do FGTS</span><span class="v">R$ 3.520,00</span><i class="mark"></i></div>
+        <div class="row" id="rDate"><span>Pago em</span><span class="v">23 dias depois<svg class="circle" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M10 28 C 20 4, 180 2, 192 22 C 200 40, 60 50, 14 38 C 4 34, 8 18, 30 12"/></svg></span><i class="mark"></i></div>
+        <div class="fix" id="n2"><span><span>Passou de 10 dias: +1 salário de multa (art. 477, § 8º).</span></span></div>
         <div class="tot"><span>Total pago</span><span>R$ 8.665,83</span></div>
-        <svg class="circle" id="c1" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M10 28 C 20 4, 180 2, 192 22 C 200 40, 60 50, 14 38 C 4 34, 8 18, 30 12"/></svg>
-        <svg class="circle" id="c2" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M10 28 C 20 4, 180 2, 192 22 C 200 40, 60 50, 14 38 C 4 34, 8 18, 30 12"/></svg>
-        <div class="sign">Assinatura do trabalhador<div class="stamp" id="stamp">CONFERIDO<small>ANTES DE ASSINAR</small></div></div>
+        <div class="sign">Assinatura do trabalhador<div class="stamp">CONFERIDO<small>ANTES DE ASSINAR</small></div></div>
       </div>
-      <div class="float f1"><svg viewBox="0 0 24 24" fill="none" stroke="#1f8a5b" stroke-width="2.4"><path d="M5 12.5l4 4 10-10"/></svg>Checklist no celular</div>
-      <div class="float f2"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1628" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>+ Planilha da conta</div>
     </div>
-  </div>
-</section>
-
-<div class="tick" aria-label="Números"><div class="tr"><span><em>1,7 milhão</em> no vídeo do acidente</span><i>✦</i><span><em>1,1 milhão</em> no vídeo do aviso prévio</span><i>✦</i><span><em>19,1 mil</em> seguidores</span><i>✦</i><span>Parcerias com <em>escritórios de advocacia</em></span><i>✦</i><span>Acesso <em>na hora</em></span><i>✦</i><span><em>7 dias</em> de garantia</span><i>✦</i></div><div class="tr" aria-hidden="true"><span><em>1,7 milhão</em> no vídeo do acidente</span><i>✦</i><span><em>1,1 milhão</em> no vídeo do aviso prévio</span><i>✦</i><span><em>19,1 mil</em> seguidores</span><i>✦</i><span>Parcerias com <em>escritórios de advocacia</em></span><i>✦</i><span>Acesso <em>na hora</em></span><i>✦</i><span><em>7 dias</em> de garantia</span><i>✦</i></div></div>
-
-<section class="band dk" id="prova">
-  <div class="wrap">
-    <div class="eye" data-a>Quem já viu</div>
-    <div class="big">
-      <div class="mega" data-a><span class="cnt" data-to="5.6" data-fmt="mi">5,6</span><small>milhões</small></div>
-      <p class="lead" data-a style="margin:0 0 .6em">de visualizações nos vídeos do Paulo e nas parcerias com escritórios de advocacia. Cada vídeo virou um guia, porque nos comentários a pergunta era sempre a mesma: <em style="color:#fff">“e agora, o que eu faço?”</em></p>
-    </div>
-    <div class="nums">
-      <div class="nm" data-a><b class="cnt" data-to="1.7" data-fmt="mi">1,7 mi</b><span>no vídeo do acidente no trajeto</span></div>
-      <div class="nm" data-a><b class="cnt" data-to="1.1" data-fmt="mi">1,1 mi</b><span>no vídeo do aviso prévio</span></div>
-      <div class="nm" data-a><b class="cnt" data-to="19.1" data-fmt="mil">19,1 mil</b><span>seguidores no Instagram</span></div>
-    </div>
-    <p class="src">Números públicos do Instagram @paulo_soareess em 12/12/2026, somando os vídeos do perfil e os publicados em collab.</p>
-  </div>
-</section>
-
-<section class="band dk" id="parcerias" style="padding-top:0">
-  <div class="wrap">
-    <div class="eye" data-a>Parcerias</div>
-    <h2 class="s h2" data-a>Advogados escolheram estes vídeos <em>para explicar o direito.</em></h2>
-    <p class="lead" data-a>Escritórios de advocacia publicaram os vídeos do Paulo em parceria (collab) no Instagram. Os números abaixo são de cada publicação.</p>
-    <div class="collab">
-      <a class="cb" data-a href="https://www.instagram.com/reel/DgnLVAAR6zi/" target="_blank" rel="noopener"><div class="ph"><img src="../img/collab-acidente.webp" width="420" height="746" alt="Cena do vídeo sobre acidente no trajeto" loading="lazy"></div><div><div class="v">1,2 mi<small>views</small></div><h3>Acidente no trajeto: “foi na rua” não é desculpa</h3><p>Em parceria com Lívia Fortini, advogada do trabalhador.</p><span class="who">@liviafortiniadv ↗</span></div></a>
-      <a class="cb" data-a href="https://www.instagram.com/reel/DgzfvxWgLx3/" target="_blank" rel="noopener"><div class="ph"><img src="../img/collab-aviso.webp" width="420" height="746" alt="Cena do vídeo sobre aviso prévio" loading="lazy"></div><div><div class="v">895 mil<small>views</small></div><h3>Oito anos de empresa e “seu aviso é de 30 dias”?</h3><p>Em parceria com Lívia Fortini, advogada do trabalhador.</p><span class="who">@liviafortiniadv ↗</span></div></a>
-      <a class="cb" data-a href="https://www.instagram.com/reel/Dgvjz2wBGSZ/" target="_blank" rel="noopener"><div class="ph"><img src="../img/collab-inss.webp" width="420" height="746" alt="Cena do vídeo sobre acidente de trajeto e INSS" loading="lazy"></div><div><div class="v">425 mil<small>views</small></div><h3>Acidente no trajeto e o que o INSS paga</h3><p>Em parceria com Fagner de Souza Sá, advogado previdenciarista.</p><span class="who">Ver no Instagram ↗</span></div></a>
-    </div>
-    <blockquote class="quote" data-a><p>Quando quem é da área usa o seu material para explicar a lei, é sinal de que a explicação está certa e é fácil de entender.</p></blockquote>
   </div>
 </section>
 
@@ -507,7 +550,7 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
       <ol class="timeline" id="tl"><i class="fill" id="tlf"></i>
         <li data-a><small>A base</small><b>Técnico em Segurança do Trabalho</b><span>EPI, laudo, CAT e PPP vistos pelo lado de quem trabalha com segurança. Registro nº 0113175/SP.</span></li>
         <li data-a><small>A prova</small><b>Aprovado no 47º Exame de Ordem</b><span>53 pontos na 1ª fase e 2ª fase em Direito do Trabalho. Estudante de Direito no último ano.</span></li>
-        <li data-a><small>O alcance</small><b>Mais de 5 milhões de visualizações</b><span>Vídeos sobre acidente, rescisão e direitos do dia a dia, publicados também em parceria com escritórios de advocacia.</span></li>
+        <li data-a><small>O alcance</small><b>Mais de 5 milhões de visualizações</b><span>Vídeos sobre acidente, rescisão e direitos do dia a dia, assistidos no Brasil inteiro.</span></li>
         <li data-a><small>O próximo passo</small><b>Guias que levam pela mão</b><span>Cada guia nasceu de uma dúvida que apareceu centenas de vezes nos comentários.</span></li>
       </ol>
       <figure class="oabph" data-a><img src="../img/paulo-oab-suzano.webp" width="640" height="736" alt="Paulo Soares segurando certificado na OAB Subseção Suzano" loading="lazy"><figcaption>Apresentação de artigo científico na Integração Acadêmica da OAB Subseção Suzano.</figcaption></figure>
@@ -535,11 +578,11 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
 
 <section class="band adv" id="escritorios">
   <div class="wrap">
-    <div class="eye" data-a>Para escritórios de advocacia</div>
-    <h2 class="s h2" data-a>Seu escritório explicando direito <em>em vídeo 3D.</em></h2>
+    <div class="eye" data-a>Serviços para escritórios, empresas e profissionais</div>
+    <h2 class="s h2" data-a>Seu negócio em vídeo 3D <em>e com um site à altura.</em></h2>
     <div class="advg">
       <div>
-        <p class="lead" data-a>O mesmo formato dos vídeos que passaram de 1 milhão de visualizações, inclusive em parceria com advogados. Conteúdo informativo, sem promessa de resultado, pensado para as regras de publicidade da OAB (Provimento 205/2021).</p>
+        <p class="lead" data-a>O mesmo formato dos vídeos que passaram de 5 milhões de visualizações. Conteúdo informativo, sem promessa de resultado, pensado para as regras de publicidade da OAB (Provimento 205/2021).</p>
         <ol class="flow" data-a>
           <li>Você escolhe os temas da sua área.</li>
           <li>Eu escrevo o roteiro e você aprova cada palavra.</li>
@@ -561,6 +604,19 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
         <div class="phone"><img src="../img/v3d-1.webp" width="420" height="746" alt="" loading="lazy"></div>
         <div class="phone"><img src="../img/v3d-3.webp" width="420" height="746" alt="" loading="lazy"></div>
       </div>
+    </div>
+    <div class="sites">
+      <div class="sites-head">
+        <h3 class="s" data-a>Sites que vendem, <em>como este.</em></h3>
+        <p class="lead" data-a>Criamos sites e páginas de venda para escritórios de advocacia, empresas e profissionais, no formato que o seu negócio pede: institucional, página de venda, versão para celular, com calculadoras, animações e botão de compra.</p>
+      </div>
+      <div class="sgrid">
+        <figure class="sc" data-a><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Elegante</span></div><img src="../img/site-dossie.webp" width="960" height="600" alt="Prévia de site no estilo elegante, azul e dourado" loading="lazy"></div><figcaption><b>Elegante e sóbrio</b><span>Azul, dourado e serifa, para quem precisa passar autoridade.</span></figcaption></figure>
+        <figure class="sc" data-a><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Direto</span></div><img src="../img/site-placa.webp" width="960" height="600" alt="Prévia de site no estilo direto, amarelo e preto" loading="lazy"></div><figcaption><b>Direto e chamativo</b><span>Amarelo e preto, para vender rápido para quem chega das redes.</span></figcaption></figure>
+        <figure class="sc sc-ph" data-a><div class="mphone"><img src="../img/site-celular.webp" width="390" height="844" alt="Prévia de site aberto no celular" loading="lazy"></div><figcaption><b>Pensado para o celular</b><span>Onde chega quase todo mundo que vem das redes.</span></figcaption></figure>
+      </div>
+      <ul class="sfeat" data-a><li>Domínio próprio com cadeado</li><li>Botão de compra e Pix</li><li>Calculadoras e animações</li><li>Preparado para o Google</li></ul>
+      <div class="ctas" data-a><a class="btn btn-y mag" href="https://ig.me/m/paulo_soareess">Pedir orçamento de site <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -622,7 +678,7 @@ footer p{margin:0;max-width:64em}footer b{color:#fff}
 <footer><div class="wrap">
   <p><b>Paulo Soares</b> · Técnico em Segurança do Trabalho · Aprovado no 47º Exame de Ordem</p>
   <div class="social"><a href="https://www.instagram.com/paulo_soareess/">Instagram</a><a href="https://www.tiktok.com/@paulosoares.direito">TikTok</a><a href="https://www.youtube.com/@paulo_soareess">YouTube</a></div>
-  <p>Conteúdo informativo e educativo. Não é consulta jurídica e não substitui a orientação de um profissional sobre o seu caso. Os guias de estudo para a OAB não têm ligação com a OAB nem com a FGV. As parcerias citadas são publicações em collab no Instagram e não significam indicação de serviço. Pagamentos processados pela Cakto.</p>
+  <p>Conteúdo informativo e educativo. Não é consulta jurídica e não substitui a orientação de um profissional sobre o seu caso. Os guias de estudo para a OAB não têm ligação com a OAB nem com a FGV. Pagamentos processados pela Cakto.</p>
 </div></footer>
 
 <div class="dock" id="dock"><div><b>Combo acidente + rescisão</b><span>R$ 29,90 · acesso na hora</span></div><a class="btn btn-y" href="https://pay.cakto.com.br/38uacy3_1419943?utm_source=site&amp;utm_content=combo">Comprar</a></div>
@@ -644,33 +700,25 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='Ar
 const nav=$('#nav'),dock=$('#dock'),off=$('#oferta'),prog=$('#prog');let tk=0;
 const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY;nav.classList.toggle('on',y>40);const r=off.getBoundingClientRect();dock.classList.toggle('on',y>innerHeight&&!(r.top<innerHeight*.7&&r.bottom>innerHeight*.3));const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`})};
 addEventListener('scroll',onS,{passive:true});onS();
-/* posiciona círculos e notas sobre as linhas erradas do documento */
-const place=()=>{const d=$('#doc');if(!d)return;const D=d.getBoundingClientRect();[['#rErr','#c1','#n1'],['#rDate','#c2','#n2']].forEach(([r,c,n],i)=>{const R=$(r).querySelector('.v').getBoundingClientRect();const C=$(c);C.style.left=(R.left-D.left-14)+'px';C.style.top=(R.top-D.top-10)+'px';C.style.width=(R.width+28)+'px';C.style.height=(R.height+20)+'px';})};
-place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+/* documento que se confere sozinho */
+const doc=$('#doc'),setK=k=>{for(let i=1;i<=4;i++)doc.classList.toggle('k'+i,i<=k)};
+if(!RM&&'IntersectionObserver' in window){setK(0);
+ if(matchMedia('(min-width:1000px)').matches){const cs=$$('.cs');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.k;cs.forEach(c=>c.classList.toggle('on',+c.dataset.k<=k));setK(k)}}),{rootMargin:'-45% 0px -45% 0px'});cs.forEach(c=>io.observe(c))}
+ else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();[1,2,3,4].forEach((k,i)=>setTimeout(()=>setK(k),300+i*1300))}},{threshold:.45});io.observe(doc)}}
 window.__go=()=>{if(!window.gsap||!window.ScrollTrigger||RM)return;gsap.registerPlugin(ScrollTrigger);
  const h1=$('#h1');
  const wrapWords=el=>{[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const w=document.createElement('span');w.className='w';w.innerHTML=`<span>${t}</span>`;f.append(w)}});n.replaceWith(f)}else{const w=document.createElement('span');w.className='w';n.replaceWith(w);const i=document.createElement('span');w.append(i);i.append(n)}})};
- wrapWords(h1);gsap.set('.fix',{height:0});
+ wrapWords(h1);
  const tl=gsap.timeline({defaults:{ease:'power4.out'}});
  tl.from('#h1 .w>span',{yPercent:110,duration:1,stagger:.06})
    .from('[data-h]',{y:24,opacity:0,duration:.8,stagger:.08},'-=.8')
    .from('#portrait',{y:60,opacity:0,duration:1.3,ease:'expo.out'},.15)
-   .from('#doc',{y:120,rotation:-14,opacity:0,duration:1.3,ease:'expo.out'},.35)
-   .from('.float',{scale:.5,opacity:0,duration:.6,stagger:.12,ease:'back.out(2.2)'},'-=.6');
- /* a conferência acontecendo */
- const rows=$$('#doc .row');
- rows.forEach((r,i)=>{tl.to(r.querySelector('.mark'),{scaleX:1,duration:.35,ease:'power2.inOut'},1.4+i*.32);if(r.classList.contains('ok'))tl.to(r.querySelector('.mark'),{opacity:0,duration:.4},1.4+i*.32+.45)});
- tl.add(place,1.3)
-   .to('#c1 path',{strokeDashoffset:0,duration:.6,ease:'power2.inOut'},2.5).to('#n1',{height:'auto',duration:.5,ease:'power2.out',onUpdate:place},2.9)
-   .to('#c2 path',{strokeDashoffset:0,duration:.6,ease:'power2.inOut'},3.4).to('#n2',{height:'auto',duration:.5,ease:'power2.out',onUpdate:place},3.8)
-   .to('#stamp',{opacity:1,scale:1,rotation:-14,duration:.35,ease:'power4.in'},4.2)
-   .to('#doc',{x:'+=4',yoyo:true,repeat:3,duration:.05},4.55);
- gsap.utils.toArray('.float').forEach((t,i)=>gsap.to(t,{y:i%2?10:-10,duration:2.4+i*.4,repeat:-1,yoyo:true,ease:'sine.inOut',delay:2}));
+   .from('#plaque',{y:30,opacity:0,duration:1,ease:'expo.out'},.5)
+   .from('.medal',{scale:0,rotation:-120,duration:1.2,ease:'back.out(1.6)'},.8);
  const ST={trigger:'.hero',start:'top top',end:'bottom top',scrub:1};
- if(innerWidth>=1000)gsap.to('#doc',{yPercent:-12,rotation:-6,ease:'none',scrollTrigger:ST});
  gsap.to('#portrait',{yPercent:8,ease:'none',scrollTrigger:{...ST}});
- if(matchMedia('(pointer:fine)').matches){const rx=gsap.quickTo('#dossie','rotationX',{duration:.9,ease:'power3'}),ry=gsap.quickTo('#dossie','rotationY',{duration:.9,ease:'power3'});
-  $('.hero').addEventListener('pointermove',e=>{const r=$('#dossie').getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*8);rx(-((e.clientY-r.top)/r.height-.5)*6)});
+ if(matchMedia('(pointer:fine)').matches){gsap.set('#stage',{transformPerspective:1400});const rx=gsap.quickTo('#stage','rotationX',{duration:.9,ease:'power3'}),ry=gsap.quickTo('#stage','rotationY',{duration:.9,ease:'power3'});
+  $('.hero').addEventListener('pointermove',e=>{const r=$('#stage').getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*10);rx(-((e.clientY-r.top)/r.height-.5)*8)});
   $$('.mag').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});b.addEventListener('pointerleave',()=>{qx(0);qy(0)})})}
  const trs=$$('.tick .tr');const mq=gsap.to(trs,{xPercent:-100,duration:30,ease:'none',repeat:-1});
  ScrollTrigger.create({onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/400,5);gsap.to(mq,{timeScale:(s.direction<0?-1:1)*(1+v),duration:.2,overwrite:true});gsap.to(mq,{timeScale:s.direction<0?-1:1,duration:1,delay:.25})}});
@@ -682,9 +730,8 @@ window.__go=()=>{if(!window.gsap||!window.ScrollTrigger||RM)return;gsap.register
  gsap.from('.step .num',{yPercent:100,opacity:0,duration:.9,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.steps',start:'top 80%',once:true}});
  const pv=$('#pval'),o={v:39.8};pv.textContent='39,80';ScrollTrigger.create({trigger:'#pnow',start:'top 85%',once:true,onEnter:()=>{gsap.to(o,{v:29.9,duration:1.4,ease:'power3.inOut',onUpdate:()=>pv.textContent=o.v.toFixed(2).replace('.',',')});gsap.fromTo('.old',{opacity:0,y:10},{opacity:1,y:0,duration:.5,delay:1.2});gsap.from('.save',{scale:0,duration:.6,delay:1.4,ease:'back.out(2.5)'})}});
  gsap.from('.plan.best .books .book',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.plan.best',start:'top 80%',once:true}});
- $$('.cnt').forEach(b=>{const n=+b.dataset.to,f=b.dataset.fmt,c={v:0},isMega=b.closest('.mega');gsap.to(c,{v:n,duration:2,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%',once:true},onUpdate:()=>{const t=c.v.toFixed(1).replace('.',',');b.textContent=isMega?t:t+' '+f}})});
+ $$('.cnt').forEach(b=>{const n=+b.dataset.to,f=b.dataset.fmt||'',c={v:0},isMega=b.closest('.mega');gsap.to(c,{v:n,duration:2,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%',once:true},onUpdate:()=>{const t=c.v.toFixed(1).replace('.',',');b.textContent=isMega?t:t+' '+f}})});
  gsap.fromTo('#tlf',{'--f':0},{'--f':1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 75%',end:'bottom 60%',scrub:true}});
- gsap.from('.collab .cb .ph img',{scale:1.25,duration:1.6,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.collab',start:'top 80%',once:true}});
  gsap.from('.final .s',{scale:.88,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 75%',once:true}});
  const mm=gsap.matchMedia();mm.add('(min-width:1000px)',()=>{const dist=()=>tr.scrollWidth-tr.clientWidth;tr.style.overflow='visible';$('.arrows').style.visibility='hidden';
   gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:tr,start:'center center',end:()=>'+='+dist(),pin:'#dentro .track',pinSpacing:true,scrub:.7,invalidateOnRefresh:true}});
